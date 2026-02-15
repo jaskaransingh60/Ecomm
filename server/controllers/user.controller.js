@@ -123,6 +123,8 @@ export async function loginController(req, res) {
     const accesstoken = await generateAccessToken(user._id);
     const refreshtoken = await generateRefreshToken(user._id);
 
+
+
     const cookieOptions = {
       httpOnly: true,
       secure: true,
@@ -141,5 +143,32 @@ export async function loginController(req, res) {
     return res
       .status(500)
       .json({ message: "Internal Server Error", error: true, success: false });
+  }
+}
+
+export async function logoutController(req, res) {
+  try {
+
+    const userId = req.userId;//middlewerw
+     const cookieOptions = {
+      httpOnly: true,
+      secure: true,
+      sameSite: "None",
+    };
+    res.clearCookie("accessToken", cookieOptions);
+    res.clearCookie("refreshToken", cookieOptions);
+
+    const  removeRefreshToken = await UserModel.updateOne(
+      userId,{
+        refresh_token: "",
+      }
+    )
+    return res.json({
+      message: "Logout successful",
+      error: false,
+      success: true,
+    });
+  } catch (error) {
+    return res.status(500).json({ message: "Internal Server Error", error: true, success: false });
   }
 }
