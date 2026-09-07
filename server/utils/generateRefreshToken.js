@@ -7,7 +7,7 @@ const generateRefreshToken = async (userId) => {
       });
       const updateRefreshToken = await UserModel.updateOne(
         { _id: userId },
-        { refresh_token: token }
+        { refresh_Token: token }
       );
       return token;
 }

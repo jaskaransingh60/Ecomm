@@ -158,10 +158,10 @@ export async function logoutController(req, res) {
     res.clearCookie("accessToken", cookieOptions);
     res.clearCookie("refreshToken", cookieOptions);
 
-    const  removeRefreshToken = await UserModel.updateOne(
+    const  removeRefreshToken = await UserModel.findByIdAndUpdate(
       userId,{
-        refresh_token: "",
-      }
+        refresh_Token: "",
+      },
     )
     return res.json({
       message: "Logout successful",
@@ -170,5 +170,20 @@ export async function logoutController(req, res) {
     });
   } catch (error) {
     return res.status(500).json({ message: "Internal Server Error", error: true, success: false });
+  }
+}
+
+export async function uploadAvtar(req , res) {
+  try {
+    const image = req.file
+
+    console.log("image" ,image);
+    
+  } catch (error) {
+    return res.status(500).json({
+      message:error.message || error,
+      error:true,
+      success:false
+    })
   }
 }
